@@ -13,8 +13,8 @@
 // The key command `file-explorer.undo` takes back the last move, rename or Trash.
 // Modified from Herdr's `files` mod (version 0.1.16, Apache-2.0): see NOTICE at the repository root.
 import { View, div, svg, image } from "gpui-kit";
-import { v_flex, h_flex, ScrollHandle } from "gpui-base";
-import { spaces, panes, focused, exec, watchFolder, pickFiles, theme, settings, window, props, openOverlay, notify, nextCommand, keys, run, shared, setShared } from "herdr";
+import { v_flex, h_flex, ScrollHandle, TextView, Editor, EditorState } from "gpui-base";
+import { spaces, panes, focused, exec, readTextFile, watchFolder, pickFiles, theme, settings, window, props, openOverlay, notify, nextCommand, keys, run, shared, setShared } from "herdr";
 import Menu, { any } from "./menu.js";
 import Naming from "./naming.js";
 import Confirm from "./confirm.js";
@@ -586,7 +586,7 @@ export default class Files extends View {
       this.act({ op: "move", root: this.root, on: this.on, from: d.path, to, dropped: true }, cx);
     } else if (d && !d.moving && d.path === path) {
       if (d.dir) this.toggle(path, cx);
-      else this.open(path, clickCount === 1);
+      else this.open(path, clickCount === 1, cx);
     }
     cx.notify();
   }
@@ -615,10 +615,44 @@ export default class Files extends View {
 
   // Shows a file in the tab's editor: a pane of the `file-editor` mod, split in beside the
   // focused pane when the tab has none yet. The editor takes the file from shared state.
-  open(path, temporary = false) {
+  // Read-only preview inside the panel (Markdown rendered, other text as highlighted code).
+  closePreview() { this.pv?.code?.release(); this.pv = null; }
+  preview(path, cx) {
+    this.closePreview();
+    const pv = this.pv = { path, key: key(), md: /\.(md|markdown|mdx)$/i.test(path), raw: false, text: null, code: null, err: null };
+    const root = this.root, on = this.on;
+    cx.spawn(async cx => {
+      try {
+        let text = await readTextFile(`${root}/${path}`, { on });
+        if (this.pv !== pv) return;
+        if (text === null) pv.err = "This file is no longer available";
+        else if (text.includes("\0")) pv.err = "Binary file · no text preview";
+        else {
+          if (text.length > 400000) text = text.slice(0, 400000) + "\n… (file truncated)";
+          pv.text = text;
+          this.previewCode(pv);
+        }
+      } catch { if (this.pv === pv) pv.err = "Cannot preview this file (binary, too large, or unreadable)"; }
+      finally { cx.notify(); }
+    });
+    cx.notify();
+  }
+  previewCode(pv) {
+    const t = theme(), ext = pv.path.includes(".") ? pv.path.split(".").pop() : "txt";
+    const lang = { ts: "js", tsx: "js", mts: "js", cts: "js", jsx: "js", mjs: "js", toml: "yaml", jsonc: "json", svelte: "html", vue: "html" }[ext] ?? ext;
+    pv.code?.release();
+    pv.code = EditorState.new({ language: lang, readonly: true, value: pv.text, font_family: settings().font_family,
+      syntax: { keyword: t.ansi5, string: t.ansi2, comment: t.dim, function: t.ansi4, type: t.ansi3, number: t.ansi1, constant: t.ansi6 } });
+  }
+
+  open(path, temporary = false, cx = null) {
     if (!this.root) return;
-    // No File Editor installed: a double-click opens the file with the system's default app.
-    if (!ops.installed.has(EDITOR)) { if (!temporary) ops.request({ op: "open", app: "default", path: `${this.root}/${path}`, dir: false, on: this.on ?? null }); return; }
+    // No File Editor installed: a click previews the file in the panel, a double-click opens it with the system's default app.
+    if (!ops.installed.has(EDITOR)) {
+      if (temporary && cx) return this.preview(path, cx);
+      if (!temporary) ops.request({ op: "open", app: "default", path: `${this.root}/${path}`, dir: false, on: this.on ?? null });
+      return;
+    }
     ops.openPane(EDITOR, focused()?.tab, { path: `${this.root}/${path}`, on: this.on ?? null, temporary });
   }
 
@@ -673,7 +707,7 @@ export default class Files extends View {
       if (this.entry(path ?? "")?.dir) {
         if (e.key === "enter" || !this.folders.has(path)) this.toggle(path, cx);
         else if (ops.parent(this.tree[at + 1] ?? "") === path) next = this.tree[at + 1];
-      } else if (path && e.key === "enter") this.open(path);
+      } else if (path && e.key === "enter") this.open(path, true, cx);
     } else return;
     if (next) { this.cursor = next; this.scroll.scroll_to_item(this.tree.indexOf(next)); }
     cx.stop_propagation();
@@ -788,6 +822,8 @@ export default class Files extends View {
     // A menu or a dialog left something to do. Taken in a task: only one copy gets it.
     if (ops.waiting()) cx.spawn(async cx => { const r = ops.take(); if (r) this.act(r, cx); });
     const t = theme();
+    if (this.pv && this.pv.key !== key()) this.closePreview();
+    const pv = this.pv;
     const active = this.activeFile(), shown = this.shown(active);
     const reveal = shared("file-explorer.reveal");
     if (reveal && reveal.tab === focused()?.tab) cx.spawn(async cx => {
@@ -824,8 +860,11 @@ export default class Files extends View {
       .on_mouse_down_out((_e, cx) => this.still(cx))
       .child(h_flex().id("files-head").h(42).flex_none().px(14).gap(8).items_center().border_b(1).border_color(t.border)
         .on_mouse_down("right", () => this.menu())
+        .when(Boolean(pv), el => el.child(div().id("files-back").w(20).cursor_pointer().text_color(t.muted).on_click((_e, cx) => { this.closePreview(); cx.notify(); }).child("←")))
         .child(div().font_semibold().child("Files"))
-        .child(div().flex_1().min_w(0).truncate().text_right().text_size(12).text_color(t.dim).child(this.root?.split(/[\\/]/).pop() ?? ""))
+        .child(div().flex_1().min_w(0).truncate().text_right().text_size(12).text_color(t.dim).child(pv ? pv.path : this.root?.split(/[\\/]/).pop() ?? ""))
+        .when(Boolean(pv?.md && pv.text !== null), el => el.child(div().id("files-raw").px(8).h(24).flex_none().flex().items_center().rounded(6).cursor_pointer().text_size(11).text_color(t.muted).border_1().border_color(t.border)
+          .hover(st => st.bg(t.hover)).tooltip("Toggle rendered / source").on_click((_e, cx) => { pv.raw = !pv.raw; cx.notify(); }).child(pv.raw ? "Rendered" : "Source")))
         .when(Boolean(active), el => el.child(h_flex().id("files-reveal").size(24).flex_none().items_center().justify_center().rounded(6).cursor_pointer()
           .hover(st => st.bg(t.hover)).tooltip("Reveal active file in Files").on_click((_e, cx) => this.reveal(cx))
           .child(svg("mods/file-explorer/reveal.svg").size(15).text_color(t.muted))))
@@ -836,7 +875,12 @@ export default class Files extends View {
           .on_click(() => run(`${SEARCH}.open`))
           .child(svg("mods/workspace-chrome/search.svg").size(15).flex_none().text_color(t.muted))))
         .child(h_flex().id("panel-close").size(24).flex_none().items_center().justify_center().rounded(6).border_1().border_color(t.border).bg(t.raised).cursor_pointer().hover(st => st.bg(t.hover).border_color(t.muted)).tooltip("Close panel").on_click(() => run("layout.hide", { id: "panel" })).child(svg("mods/pane/close.svg").size(12).text_color(t.muted))))
-      .child(v_flex().id("files-tree").track_scroll(this.scroll).flex_1().min_h(0).overflow_y_scrollbar().p(5).border_1().border_color(this.over?.dir === "" ? t.accent : CLEAR).rounded_b(10)
+      .when(Boolean(pv), el => el.child(pv.err || pv.text === null
+        ? div().p(12).text_size(12).text_color(t.dim).child(pv.err || "Loading file…")
+        : pv.md && !pv.raw
+          ? v_flex().id("files-md").flex_1().min_h(0).overflow_y_scrollbar().p(14).child(TextView.markdown("files-md-view", pv.text).selectable(true).raw_html(false))
+          : Editor.new(pv.code).font_family(settings().font_family).text_size(settings().font_size).flex_1().min_h(0)))
+      .when(!pv, el => el.child(v_flex().id("files-tree").track_scroll(this.scroll).flex_1().min_h(0).overflow_y_scrollbar().p(5).border_1().border_color(this.over?.dir === "" ? t.accent : CLEAR).rounded_b(10)
         // A release here that no row took (the padding) ends the drag at once; ended() would a
         // step later, once it watches the window (the draw after the press).
         .on_mouse_up("left", (_e, cx) => this.still(cx))
@@ -845,6 +889,6 @@ export default class Files extends View {
         .children(list)
         .when(Boolean(this.error) || !this.entries.get("")?.length, el => el.child(div().p(8).text_size(12).text_color(t.dim).child(this.error || (this.loading ? "Loading files…" : this.root ? "No files" : "No folder"))))
         .when(this.limited, el => el.child(div().p(8).text_size(11).text_color(t.dim).child("File list limited to 500 entries per folder and 5,000 total")))
-        .child(this.tail()));
+        .child(this.tail())));
   }
 }
