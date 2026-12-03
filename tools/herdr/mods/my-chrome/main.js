@@ -2,6 +2,9 @@ import { View, div, image, svg } from "gpui-kit";
 import { h_flex, v_flex } from "gpui-base";
 import { theme, run, props, window, shared, setShared, updates, layout } from "herdr";
 
+function flat(t, el, tint) {
+  return div().size_full().relative().overflow_hidden().when(Boolean(tint), (d) => d.bg(tint)).child(el);
+}
 function dotted(t, el, tint) {
   return div().size_full().relative().overflow_hidden().when(Boolean(tint), (d) => d.bg(tint))
     .child(svg("mods/my-chrome/dots.svg").absolute().top(0).left(0).w(480).h(1400).text_color(t.foreground + "1c"))
@@ -48,7 +51,7 @@ export default class WorkspaceChrome extends View {
       const ready = div().absolute().top(3).right(3).size(6).rounded_full().bg(t.accent);
       const settingsBtn = ico("settings", "Settings", () => run("app.settings"), "settings")
         .when(Boolean(updates().app.ready), el => el.child(ready));
-      return dotted(t, (collapsed ? v_flex().items_center().justify_center().gap(4) : h_flex().items_center().gap(4).px(8))
+      return flat(t, (collapsed ? v_flex().items_center().justify_center().gap(4) : h_flex().items_center().gap(4).px(8))
         .size_full().border_t(1).border_color(t.border)
         .child(settingsBtn), "#ffffff0a");
     }

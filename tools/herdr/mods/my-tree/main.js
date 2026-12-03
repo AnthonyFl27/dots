@@ -9,6 +9,9 @@ import { spaces, agents, machines, run, openOverlay, setAgentOrder, setShared, s
 const ICON = "mods/my-chrome/";
 
 // Each section paints its own dot grid from its own corner, so the sections read as separate panels.
+function flat(t, el, tint) {
+  return div().size_full().relative().overflow_hidden().when(Boolean(tint), (d) => d.bg(tint)).child(el);
+}
 function dotted(t, el, tint) {
   return div().size_full().relative().overflow_hidden().when(Boolean(tint), (d) => d.bg(tint))
     .child(svg("mods/my-tree/dots.svg").absolute().top(0).left(0).w(480).h(1400).text_color(t.foreground + "1c"))
@@ -200,7 +203,7 @@ export default class Tree extends View {
         rows.push(...card(a));
       }
     } else rows = ags.flatMap(card);
-    return dotted(t, v_flex().id("agents-panel").size_full().border_t(1).border_color(t.border).px(8).pt(8).pb(8).overflow_y_scrollbar()
+    return flat(t, v_flex().id("agents-panel").size_full().border_t(1).border_color(t.border).px(8).pt(8).pb(8).overflow_y_scrollbar()
       .child(h_flex().h(24).px(8).gap(6).items_center().text_size(10.5).font_semibold().text_color(t.dim)
         .child(div().flex_1().child(`AGENTS · ${ags.length}`))
         .when(hot > 0, (el) => el.child(div().text_color(t.ansi1).child(`${hot} needs you`)))

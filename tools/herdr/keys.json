@@ -38,7 +38,8 @@
     "ctrl-shift-down": "agent.next",
     "f2": "tab.rename",
     "ctrl-shift-w": "mod.open:ask-close-tab",
-    "ctrl-shift-q": "mod.open:ask-quit"
+    "ctrl-shift-q": "mod.open:ask-quit",
+    "cmd-z": "file-explorer.undo"
   },
   "terminal": {
     "ctrl-backspace": "send:\u0017",

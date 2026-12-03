@@ -94,12 +94,16 @@ export default class Tabs extends View {
       .children(shown.map(item))
       .child(button("new-tab", "+", () => run("tab.new")))
       .child(div().flex_1())
-      .child(div().id("quiet-open").size(26).flex_none().flex().items_center().justify_center().rounded(6)
-        .text_color(shared("quiet.view")?.unlocked ? t.accent : t.dim).hover(s => s.bg(t.hover).text_color(t.foreground))
-        .tooltip("Quiet mode").on_mouse_down("left", stop)
-        .on_click(() => openOverlay({ mod: "quiet-hours", kind: "popup", width: 170, height: 214, props: { role: "menu" } }))
-        .child(svg("mods/workspace-chrome/clock.svg").size(14)))
-      .when(enabled.includes("files"), el => el.child(panelButton("files", "", "mods/files/folder.svg")))
+      .child(h_flex().id("tools-open").h(26).px(6).flex_none().items_center().rounded(6).text_color(t.muted)
+        .hover(s => s.bg(t.hover).text_color(t.foreground)).tooltip("Quiet mode, Files, Changes, Ports")
+        .on_mouse_move((e) => { this.toolsAt = e.bounds; })
+        .on_mouse_down("left", (e, cx) => { this.toolsAt = e.bounds ?? this.toolsAt; cx.stop_propagation(); })
+        .on_click(() => {
+          const b = this.toolsAt, zoom = settings().zoom ?? 1;
+          const at = b ? { x: Math.max(8, b.x + b.width - 200 * zoom), y: b.y + b.height + 6 } : "pointer";
+          openOverlay({ mod: "my-tools", kind: "popup", at, props: { at }, width: 200, height: 142 });
+        })
+        .child(svg("mods/files/chevron-down.svg").size(14)))
       .when(w?.buttons, el => el.child(button("minimize", w.platform === "windows" ? svg("mods/my-tabs/win-min.svg").size(16) : "−", () => run("window.minimize")))
         .child(button("maximize", w.platform === "windows" ? svg(`mods/my-tabs/${w.maximized ? "win-restore" : "win-max"}.svg`).size(16) : "□", () => run("window.maximize")))
         .child(button("close-window", w.platform === "windows" ? svg("mods/my-tabs/win-close.svg").size(16) : svg("mods/pane/close.svg").size(13), () => run("window.close"))));

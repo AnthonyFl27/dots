@@ -70,6 +70,16 @@
           }
         },
         {
+          "id": "live-ports",
+          "type": "block",
+          "content": {
+            "mod": "live-ports"
+          },
+          "size": {
+            "px": 0
+          }
+        },
+        {
           "id": "sidebar-footer",
           "type": "block",
           "content": {
@@ -152,14 +162,14 @@
                       "id": "files",
                       "type": "block",
                       "content": {
-                        "mod": "files"
+                        "mod": "file-explorer"
                       }
                     },
                     {
                       "id": "changes",
                       "type": "block",
                       "content": {
-                        "mod": "changes"
+                        "mod": "my-changes"
                       }
                     }
                   ],
