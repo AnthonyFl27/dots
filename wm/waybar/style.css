@@ -38,3 +38,11 @@ window#waybar {
 #battery.critical:not(.charging) {
     color: #c4746e;
 }
+
+/* Mismo espacio a ambos lados del separador de la red */
+#network {
+    padding-right: 0;
+}
+#pulseaudio {
+    padding-left: 7px;
+}

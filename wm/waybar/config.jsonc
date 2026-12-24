@@ -21,8 +21,8 @@
     // Solo la interfaz Wi-Fi, para que una VPN no tape el nombre de la red
     "network": {
         "interface": "wl*",
-        "format-wifi": "{essid}",
-        "format-disconnected": "sin red",
+        "format-wifi": "{essid} |",
+        "format-disconnected": "sin red |",
         "tooltip-format-wifi": "señal {signalStrength}%",
         "on-click": "alacritty -e nmtui"
     },
