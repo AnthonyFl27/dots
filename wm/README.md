@@ -19,5 +19,4 @@ La instalacion de paquetes usa `dnf`; en otra distro muestra la lista.
 | `Super+Q` | Cerrar ventana |
 | `Super+1..0` | Cambiar de escritorio |
 | `Super+L` | Bloquear |
-| `Impr` | Captura completa |
-| `Super+Shift+S` | Captura de area (Flameshot) |
+| `Super+Shift+S` | Captura (Flameshot) |

@@ -5,7 +5,7 @@
 
     "modules-left": ["ext/workspaces"],
     "modules-center": ["clock"],
-    "modules-right": ["pulseaudio", "battery"],
+    "modules-right": ["network", "pulseaudio", "backlight", "battery"],
 
     // Solo el escritorio actual
     "ext/workspaces": {
@@ -18,11 +18,26 @@
         "tooltip-format": "{:%A %d de %B %Y}"
     },
 
+    // Solo la interfaz Wi-Fi, para que una VPN no tape el nombre de la red
+    "network": {
+        "interface": "wl*",
+        "format-wifi": "{essid}",
+        "format-disconnected": "sin red",
+        "tooltip-format-wifi": "señal {signalStrength}%",
+        "on-click": "alacritty -e nmtui"
+    },
+
     "pulseaudio": {
         "format": "vol {volume}%",
         "format-muted": "silencio",
         "on-click": "pactl set-sink-mute @DEFAULT_SINK@ toggle",
         "on-click-right": "pavucontrol",
+        "scroll-step": 5
+    },
+
+    // La rueda del raton sube y baja el brillo
+    "backlight": {
+        "format": "bri {percent}%",
         "scroll-step": 5
     },
 

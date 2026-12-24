@@ -25,7 +25,9 @@ window#waybar {
     color: #c5c9c5;
 }
 
+#network,
 #pulseaudio,
+#backlight,
 #battery {
     padding: 0 10px;
 }
