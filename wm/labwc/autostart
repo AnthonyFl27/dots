@@ -1,0 +1,20 @@
+# Portales (capturas con Flameshot, compartir pantalla)
+systemctl --user start labwc-session.target &
+
+# Fondo y barra
+swaybg -i "$HOME/.config/labwc/wallpaper.png" -m fill &
+waybar &
+
+# Bloqueo a los 5 min, pantalla apagada a los 5:30, suspension a los 15
+swayidle -w \
+    timeout 300 'gtklock -d' \
+    timeout 330 'wlopm --off "*"' resume 'wlopm --on "*"' \
+    timeout 900 'systemctl suspend' \
+    before-sleep 'gtklock -d' &
+
+# Agente de autenticacion (ventanas de contrasena); la ruta cambia segun la distro
+for agent in /usr/libexec/kf6/polkit-kde-authentication-agent-1 \
+    /usr/lib/polkit-kde-authentication-agent-1 \
+    /usr/lib/x86_64-linux-gnu/libexec/polkit-kde-authentication-agent-1; do
+    [ -x "$agent" ] && { "$agent" & break; }
+done

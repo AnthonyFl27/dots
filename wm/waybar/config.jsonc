@@ -1,0 +1,35 @@
+// -*- mode: jsonc -*-
+{
+    "height": 30,
+    "spacing": 0,
+
+    "modules-left": ["ext/workspaces"],
+    "modules-center": ["clock"],
+    "modules-right": ["pulseaudio", "battery"],
+
+    // Solo el escritorio actual
+    "ext/workspaces": {
+        "format": "{name}",
+        "active-only": true
+    },
+
+    "clock": {
+        "format": "{:%H:%M}",
+        "tooltip-format": "{:%A %d de %B %Y}"
+    },
+
+    "pulseaudio": {
+        "format": "vol {volume}%",
+        "format-muted": "silencio",
+        "on-click": "pactl set-sink-mute @DEFAULT_SINK@ toggle",
+        "on-click-right": "pavucontrol",
+        "scroll-step": 5
+    },
+
+    "battery": {
+        "states": { "warning": 30, "critical": 15 },
+        "format": "bat {capacity}%",
+        "format-charging": "cargando {capacity}%",
+        "format-plugged": "conectado {capacity}%"
+    }
+}

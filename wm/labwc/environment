@@ -1,0 +1,3 @@
+XKB_DEFAULT_LAYOUT=latam
+# El gestor de sesion la pasa con ";" y los portales esperan ":"
+XDG_CURRENT_DESKTOP=labwc:wlroots

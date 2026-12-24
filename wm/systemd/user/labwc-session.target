@@ -1,0 +1,5 @@
+[Unit]
+Description=Sesion grafica de labwc (necesaria para xdg-desktop-portal)
+BindsTo=graphical-session.target
+Wants=graphical-session-pre.target
+After=graphical-session-pre.target

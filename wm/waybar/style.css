@@ -1,0 +1,38 @@
+* {
+    font-family: Iosevka;
+    font-size: 13px;
+    color: #868686;
+    border: none;
+    border-radius: 0;
+    min-height: 0;
+}
+
+window#waybar {
+    background: #141414;
+}
+
+#workspaces button,
+#workspaces button label {
+    background: #282727;
+    color: #c5c9c5;
+    box-shadow: none;
+}
+#workspaces button {
+    padding: 0 8px;
+}
+
+#clock {
+    color: #c5c9c5;
+}
+
+#pulseaudio,
+#battery {
+    padding: 0 10px;
+}
+
+#battery.warning:not(.charging) {
+    color: #d9bc8c;
+}
+#battery.critical:not(.charging) {
+    color: #c4746e;
+}
