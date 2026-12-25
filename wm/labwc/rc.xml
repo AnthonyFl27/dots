@@ -26,9 +26,10 @@
   <windowSwitcher preview="yes" outlines="no">
     <osd show="yes" style="classic" />
     <fields>
+      <field content="workspace" width="7%" />
       <field content="icon" width="8%" />
-      <field content="desktop_entry_name" width="27%" />
-      <field content="title" width="65%" />
+      <field content="desktop_entry_name" width="25%" />
+      <field content="title" width="60%" />
     </fields>
   </windowSwitcher>
 
@@ -90,8 +91,8 @@
     <keybind key="W-S-s"><action name="Execute" command="sh ~/.config/labwc/screenshot.sh" /></keybind>
 
     <!-- Ventanas -->
-    <keybind key="W-Tab"><action name="NextWindow" /></keybind>
-    <keybind key="W-S-Tab"><action name="PreviousWindow" /></keybind>
+    <keybind key="W-Tab"><action name="NextWindow" workspace="all" /></keybind>
+    <keybind key="W-S-Tab"><action name="PreviousWindow" workspace="all" /></keybind>
     <keybind key="W-q"><action name="Close" /></keybind>
     <keybind key="W-f"><action name="ToggleFullscreen" /></keybind>
     <keybind key="W-s"><action name="ToggleMaximize" /></keybind>

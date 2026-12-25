@@ -16,7 +16,7 @@ La instalacion de paquetes usa `dnf`; en otra distro muestra la lista.
 |---|---|
 | `Super+Enter` | Terminal |
 | `Super+P` | Lanzador |
-| `Super+Tab` | Cambiar de ventana |
+| `Super+Tab` | Cambiar de ventana (de todos los escritorios) |
 | `Super+Shift+Tab` | Ventana anterior |
 | `Super+Q` | Cerrar ventana |
 | `Super+F` | Pantalla completa |
