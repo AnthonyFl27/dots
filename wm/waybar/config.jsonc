@@ -1,6 +1,6 @@
 // -*- mode: jsonc -*-
 {
-    "height": 30,
+    "height": 34,
     "spacing": 0,
 
     "modules-left": ["ext/workspaces"],
