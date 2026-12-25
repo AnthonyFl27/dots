@@ -92,12 +92,10 @@
     <!-- Ventanas -->
     <keybind key="W-Tab"><action name="NextWindow" /></keybind>
     <keybind key="W-S-Tab"><action name="PreviousWindow" /></keybind>
-    <keybind key="W-h"><action name="NextWindow" /></keybind>
     <keybind key="W-q"><action name="Close" /></keybind>
     <keybind key="W-f"><action name="ToggleFullscreen" /></keybind>
     <keybind key="W-s"><action name="ToggleMaximize" /></keybind>
     <keybind key="W-Space"><action name="ShowMenu" menu="client-menu" /></keybind>
-    <keybind key="W-v"><action name="ResizeTo" width="956" height="502" /></keybind>
     <keybind key="W-Left"><action name="MoveToEdge" direction="left" /></keybind>
     <keybind key="W-Right"><action name="MoveToEdge" direction="right" /></keybind>
     <keybind key="W-Up"><action name="MoveToEdge" direction="up" /></keybind>

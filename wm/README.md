@@ -17,8 +17,16 @@ La instalacion de paquetes usa `dnf`; en otra distro muestra la lista.
 | `Super+Enter` | Terminal |
 | `Super+P` | Lanzador |
 | `Super+Tab` | Cambiar de ventana |
+| `Super+Shift+Tab` | Ventana anterior |
 | `Super+Q` | Cerrar ventana |
+| `Super+F` | Pantalla completa |
+| `Super+S` | Maximizar |
+| `Super+Space` | Menu de la ventana |
+| `Super+Flechas` | Mover la ventana al borde |
+| `Super+Ctrl+Flechas` | Ajustar la ventana a media pantalla |
+| `Super+T` | Menu principal |
 | `Super+1..0` | Cambiar de escritorio |
+| `Super+Shift+1..0` | Enviar la ventana a un escritorio |
 | `Super+L` | Bloquear |
 | `Super+Escape` | Menu de energia |
 | `Super+N` | Luz nocturna (enciende o apaga) |
