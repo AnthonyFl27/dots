@@ -5,7 +5,7 @@ set -eu
 dir=$(cd "$(dirname "$0")" && pwd)
 conf=${XDG_CONFIG_HOME:-$HOME/.config}
 pkgs="labwc labwc-session waybar swaybg gtklock swayidle wlopm rofi alacritty
-grim flameshot wl-clipboard xdg-user-dirs brightnessctl pavucontrol pulseaudio-utils
+grim flameshot wl-clipboard xdg-user-dirs brightnessctl ImageMagick pavucontrol pulseaudio-utils
 wireplumber kanshi gammastep wlr-randr xdg-desktop-portal-wlr polkit-kde jetbrains-mono-fonts curl unzip NetworkManager-tui"
 
 if [ "${1:-}" != --no-packages ]; then
@@ -30,6 +30,10 @@ copy "$dir/systemd/user/labwc-session.target" "$conf/systemd/user/labwc-session.
 systemctl --user daemon-reload 2>/dev/null || true
 # No pisar el fondo que ya hayas elegido
 [ -f "$conf/labwc/wallpaper.png" ] || copy "$dir/../walls/29-branches.png" "$conf/labwc/wallpaper.png"
+
+# swall (selector de fondos) como enlace, para que encuentre walls/ en el repo
+mkdir -p "$HOME/.local/bin"
+ln -sfn "$dir/swall/swall" "$HOME/.local/bin/swall"
 
 # Iosevka (rofi y waybar) no esta en los repositorios de Fedora
 if ! fc-list : family | grep -q '^Iosevka'; then

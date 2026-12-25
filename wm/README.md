@@ -6,11 +6,15 @@
 | `waybar/` | Barra superior |
 | `rofi/` | Lanzador |
 | `gtklock/` | Pantalla de bloqueo |
+| `swall/` | Selector de fondos en la terminal |
 | `kanshi/` | Perfiles de monitores |
 | `systemd/` | Target de sesion que necesitan los portales |
 
 Instalar: `./wm/install.sh` (con `--no-packages` solo copia los archivos).
 La instalacion de paquetes usa `dnf`; en otra distro muestra la lista.
+
+Fondo: lo pone `swaybg`. Para cambiarlo, `swall` (arbol de `walls/` con vista previa;
+con `SWALL_DIR=ruta swall` usa otra carpeta).
 
 | Atajo | Accion |
 |---|---|
