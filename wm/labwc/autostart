@@ -8,10 +8,10 @@ waybar &
 # Monitores externos (perfiles en ~/.config/kanshi/config)
 kanshi &
 
-# Bloqueo a los 5 min, pantalla apagada a los 5:30, suspension a los 15 (solo con bateria)
+# Bloqueo a los 10 min, pantalla apagada a los 12, suspension a los 15 (solo con bateria)
 swayidle -w \
-    timeout 300 'gtklock -d' \
-    timeout 330 'wlopm --off "*"' resume 'wlopm --on "*"' \
+    timeout 600 'gtklock -d' \
+    timeout 720 'wlopm --off "*"' resume 'wlopm --on "*"' \
     timeout 900 'systemd-ac-power || systemctl suspend' \
     before-sleep 'gtklock -d' &
 

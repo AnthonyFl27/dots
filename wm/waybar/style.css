@@ -21,6 +21,11 @@ window#waybar {
     padding: 0 8px;
 }
 
+tooltip {
+    background: #141414;
+    border: 1px solid #282727;
+}
+
 #clock {
     color: #c5c9c5;
 }

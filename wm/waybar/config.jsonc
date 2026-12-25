@@ -15,7 +15,22 @@
 
     "clock": {
         "format": "{:%H:%M}",
-        "tooltip-format": "{:%A %d de %B %Y}"
+        // Calendario al pasar el raton; la rueda cambia de mes y el clic derecho vuelve a hoy
+        "tooltip-format": "{calendar}",
+        "calendar": {
+            "mode": "month",
+            "format": {
+                "months": "<span color='#c5c9c5'><b>{}</b></span>",
+                "weekdays": "<span color='#868686'>{}</span>",
+                "days": "<span color='#c5c9c5'>{}</span>",
+                "today": "<span background='#282727' color='#d9bc8c'><b>{}</b></span>"
+            }
+        },
+        "actions": {
+            "on-click-right": "shift_reset",
+            "on-scroll-up": "shift_up",
+            "on-scroll-down": "shift_down"
+        }
     },
 
     // Solo la interfaz Wi-Fi, para que una VPN no tape el nombre de la red
