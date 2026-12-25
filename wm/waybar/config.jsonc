@@ -48,7 +48,7 @@
     "battery": {
         "states": { "warning": 30, "critical": 15 },
         "format": "bat {capacity}%",
-        "format-charging": "cargando {capacity}%",
+        "format-charging": "ch {capacity}%",
         "format-plugged": "conectado {capacity}%"
     }
 }

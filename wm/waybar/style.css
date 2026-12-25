@@ -32,6 +32,10 @@ window#waybar {
     padding: 0 10px;
 }
 
+#battery.charging {
+    background: #2b3328;
+    color: #c5c9c5;
+}
 #battery.warning:not(.charging) {
     color: #d9bc8c;
 }
