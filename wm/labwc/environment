@@ -1,3 +1,6 @@
 XKB_DEFAULT_LAYOUT=latam
 # El gestor de sesion la pasa con ";" y los portales esperan ":"
 XDG_CURRENT_DESKTOP=labwc:wlroots
+
+# Tema de KDE para las apps Qt
+QT_QPA_PLATFORMTHEME=kde

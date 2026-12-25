@@ -28,8 +28,11 @@
     },
 
     "pulseaudio": {
-        "format": "vol {volume}%",
-        "format-muted": "silencio",
+        "format": "vol {volume}%{format_source}",
+        "format-muted": "silencio{format_source}",
+        // Aviso solo cuando el microfono esta silenciado
+        "format-source": "",
+        "format-source-muted": " (mic off)",
         "on-click": "pactl set-sink-mute @DEFAULT_SINK@ toggle",
         "on-click-right": "pavucontrol",
         "scroll-step": 5
@@ -38,6 +41,7 @@
     // La rueda del raton sube y baja el brillo
     "backlight": {
         "format": "bri {percent}%",
+        "min-brightness": 5,
         "scroll-step": 5
     },
 

@@ -5,6 +5,9 @@ systemctl --user start labwc-session.target &
 swaybg -i "$HOME/.config/labwc/wallpaper.png" -m fill &
 waybar &
 
+# Monitores externos (perfiles en ~/.config/kanshi/config)
+kanshi &
+
 # Bloqueo a los 5 min, pantalla apagada a los 5:30, suspension a los 15
 swayidle -w \
     timeout 300 'gtklock -d' \

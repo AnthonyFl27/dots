@@ -1,0 +1,12 @@
+# Perfiles de monitores: man 5 kanshi. Los nombres salen con wlr-randr.
+
+# Solo la pantalla del portatil
+profile portatil {
+    output eDP-1 enable
+}
+
+# Con un monitor externo: extiende el escritorio a la derecha
+profile externo {
+    output eDP-1 enable position 0,0
+    output "*" enable position 1920,0
+}

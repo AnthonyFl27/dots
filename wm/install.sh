@@ -6,7 +6,7 @@ dir=$(cd "$(dirname "$0")" && pwd)
 conf=${XDG_CONFIG_HOME:-$HOME/.config}
 pkgs="labwc labwc-session waybar swaybg gtklock swayidle wlopm rofi alacritty
 grim flameshot wl-clipboard xdg-user-dirs brightnessctl pavucontrol pulseaudio-utils
-alsa-utils wlr-randr xdg-desktop-portal-wlr polkit-kde jetbrains-mono-fonts curl unzip NetworkManager-tui"
+wireplumber kanshi gammastep wlr-randr xdg-desktop-portal-wlr polkit-kde jetbrains-mono-fonts curl unzip NetworkManager-tui"
 
 if [ "${1:-}" != --no-packages ]; then
     if command -v dnf >/dev/null; then
@@ -22,13 +22,14 @@ copy() { # origen destino
     cp "$1" "$2"
 }
 
-for f in "$dir"/labwc/* "$dir"/waybar/* "$dir"/rofi/* "$dir"/gtklock/*; do
+for f in "$dir"/labwc/* "$dir"/waybar/* "$dir"/rofi/* "$dir"/gtklock/* "$dir"/kanshi/*; do
     copy "$f" "$conf/${f#"$dir"/}"
 done
 copy "$dir/systemd/user/labwc-session.target" "$conf/systemd/user/labwc-session.target"
 # Para que systemd vea el target nuevo sin reiniciar
 systemctl --user daemon-reload 2>/dev/null || true
-copy "$dir/../walls/29-branches.png" "$conf/labwc/wallpaper.png"
+# No pisar el fondo que ya hayas elegido
+[ -f "$conf/labwc/wallpaper.png" ] || copy "$dir/../walls/29-branches.png" "$conf/labwc/wallpaper.png"
 
 # Iosevka (rofi y waybar) no esta en los repositorios de Fedora
 if ! fc-list : family | grep -q '^Iosevka'; then

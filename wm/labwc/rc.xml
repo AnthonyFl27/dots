@@ -82,6 +82,10 @@
     <keybind key="W-t"><action name="ShowMenu" menu="root-menu" /></keybind>
     <keybind key="W-l"><action name="Execute" command="gtklock -d" /></keybind>
 
+    <keybind key="W-Escape"><action name="Execute" command="sh ~/.config/labwc/powermenu.sh" /></keybind>
+
+    <keybind key="W-n"><action name="Execute" command="sh ~/.config/labwc/nightlight.sh" /></keybind>
+
     <!-- Capturas -->
     <keybind key="W-S-s"><action name="Execute" command="sh ~/.config/labwc/screenshot.sh" /></keybind>
 
@@ -126,11 +130,12 @@
     <keybind key="W-S-0"><action name="SendToDesktop" to="10" /></keybind>
 
     <!-- Audio y brillo -->
-    <keybind key="XF86_AudioLowerVolume"><action name="Execute" command="amixer sset Master 5%-" /></keybind>
-    <keybind key="XF86_AudioRaiseVolume"><action name="Execute" command="amixer sset Master 5%+" /></keybind>
-    <keybind key="XF86_AudioMute"><action name="Execute" command="amixer sset Master toggle" /></keybind>
+    <keybind key="XF86_AudioLowerVolume"><action name="Execute" command="wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-" /></keybind>
+    <keybind key="XF86_AudioRaiseVolume"><action name="Execute" command="wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+" /></keybind>
+    <keybind key="XF86_AudioMute"><action name="Execute" command="wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle" /></keybind>
+    <keybind key="XF86_AudioMicMute"><action name="Execute" command="wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle" /></keybind>
     <keybind key="XF86_MonBrightnessUp"><action name="Execute" command="brightnessctl set +10%" /></keybind>
-    <keybind key="XF86_MonBrightnessDown"><action name="Execute" command="brightnessctl set 10%-" /></keybind>
+    <keybind key="XF86_MonBrightnessDown"><action name="Execute" command="sh -c 'brightnessctl -n$(($(brightnessctl max) / 20)) set 10%-'" /></keybind>
   </keyboard>
 
   <mouse>
