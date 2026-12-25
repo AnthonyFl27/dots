@@ -20,4 +20,7 @@ Aplicar configuraciones, ingresando a `tmux` en la terminal y ejecutando `Ctrl +
 | Ctrl + a + z         | Hacer zoom a panel activo   |
 | Ctrl + a + x         | Cerrar panel o ventana      |
 | Ctrl + a + w         | Resumen de la session       |
+| Ctrl + a + s         | Lista de sesiones           |
+| Ctrl + a + Enter     | Modo copia (teclas de vim)  |
+| v / y                | Seleccionar / copiar        |
 |                      |                             |

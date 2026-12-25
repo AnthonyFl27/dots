@@ -44,7 +44,7 @@
 
     "pulseaudio": {
         "format": "vol {volume}%{format_source}",
-        "format-muted": "silencio{format_source}",
+        "format-muted": "muted{format_source}",
         // Aviso solo cuando el microfono esta silenciado
         "format-source": "",
         "format-source-muted": " (mic off)",
